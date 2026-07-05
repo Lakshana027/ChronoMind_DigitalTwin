@@ -1,0 +1,336 @@
+/* ChronoMind Custom Premium Stylesheet */
+
+/* Define CSS Variables for Light / Dark themes */
+:root {
+  --bg-primary: radial-gradient(at top left, #0f172a, #030712);
+  --glass-bg: rgba(15, 23, 42, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --accent-glow: rgba(99, 102, 241, 0.15);
+  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --hover-border: rgba(99, 102, 241, 0.4);
+}
+
+html.light-mode {
+  --bg-primary: radial-gradient(at top left, #f1f5f9, #e2e8f0);
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent-glow: rgba(99, 102, 241, 0.08);
+  --card-shadow: 0 8px 32px 0 rgba(99, 102, 241, 0.05);
+  --hover-border: rgba(99, 102, 241, 0.3);
+}
+
+/* Base Body Modifications */
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Glassmorphism Styles */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: var(--hover-border);
+  box-shadow: 0 10px 40px 0 var(--accent-glow);
+}
+
+/* Interactive Components Glass */
+.glass-input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.2s ease;
+}
+
+.light-mode .glass-input {
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+.light-mode .glass-input:focus {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+}
+
+/* Accent Gradients */
+.gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 50%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.light-mode .gradient-text {
+  background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 50%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.purple-glow-text {
+  background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Animations & Transitions */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.03);
+  }
+}
+
+.pulsing-glow {
+  animation: pulseGlow 4s infinite ease-in-out;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.4);
+}
+
+/* Loading Skeleton Effect */
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: 0.75rem;
+}
+
+.light-mode .skeleton {
+  background: linear-gradient(90deg, rgba(0,0,0,0.03) 25%, rgba(0,0,0,0.06) 50%, rgba(0,0,0,0.03) 75%);
+  background-size: 200% 100%;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Custom View Swapping Transition classes */
+.view-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.view-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom Voice Activity indicator */
+@keyframes voiceWaves {
+  0%, 100% { height: 4px; }
+  50% { height: 16px; }
+}
+
+.voice-wave-bar {
+  animation: voiceWaves 1s ease-in-out infinite;
+}
+.voice-wave-bar:nth-child(2) { animation-delay: 0.15s; }
+.voice-wave-bar:nth-child(3) { animation-delay: 0.3s; }
+.voice-wave-bar:nth-child(4) { animation-delay: 0.45s; }
+.voice-wave-bar:nth-child(5) { animation-delay: 0.6s; }
+
+/* Custom Chat Styles */
+.message-bubble {
+  max-width: 80%;
+  border-radius: 1.25rem;
+}
+
+.message-bubble-user {
+  border-bottom-right-radius: 0.25rem;
+}
+
+.message-bubble-twin {
+  border-bottom-left-radius: 0.25rem;
+}
+
+/* ============================================
+   TWIN LAB PREMIUM STYLES
+   ============================================ */
+
+/* Avatar glow ring rotation */
+@keyframes ringRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes avatarPulse {
+  0%, 100% {
+    box-shadow: 0 0 15px 4px rgba(99, 102, 241, 0.2), 0 0 30px 8px rgba(99, 102, 241, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 25px 8px rgba(99, 102, 241, 0.35), 0 0 50px 15px rgba(168, 85, 247, 0.15);
+  }
+}
+
+.twin-avatar-glow {
+  animation: avatarPulse 3s ease-in-out infinite;
+}
+
+/* Score bar animated fill */
+.score-bar-fill {
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Personality card selected state */
+.personality-card {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.personality-card:hover {
+  transform: translateY(-2px);
+}
+
+.personality-card.selected {
+  transform: scale(1.02);
+}
+
+/* Initialize Consciousness button shimmer */
+@keyframes btnShimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+#initialize-btn {
+  background-size: 200% auto;
+}
+
+#initialize-btn:hover {
+  background-image: linear-gradient(
+    90deg,
+    #4f46e5,
+    #7c3aed,
+    #9333ea,
+    #7c3aed,
+    #4f46e5
+  );
+  animation: btnShimmer 2s linear infinite;
+}
+
+/* Twin lab grid scan line animation */
+@keyframes scanLine {
+  0% { transform: translateY(-100%); opacity: 0.3; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.twin-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgba(99, 102, 241, 0.6), transparent);
+  animation: scanLine 4s linear infinite;
+}
+
+/* Knowledge upload zone drag hover */
+.upload-zone {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.upload-zone:hover {
+  transform: translateY(-2px);
+}
+
+.upload-zone.drag-active {
+  border-color: rgba(99, 102, 241, 0.6) !important;
+  background: rgba(99, 102, 241, 0.08) !important;
+  transform: scale(1.02);
+}
+
+/* Consciousness initialization progress animation */
+@keyframes initGlow {
+  0%, 100% { box-shadow: 0 0 6px rgba(99, 102, 241, 0.4); }
+  50% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.6); }
+}
+
+#init-progress-bar {
+  animation: initGlow 1.5s ease-in-out infinite;
+}
+
+/* Futuristic input focus glow */
+.glass-input:focus {
+  background: rgba(99, 102, 241, 0.04) !important;
+  border-color: rgba(99, 102, 241, 0.6) !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15), 0 0 20px rgba(99, 102, 241, 0.1) !important;
+}
+
+/* Twin Lab hero grid overlay */
+.twin-lab-grid {
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+    linear-gradient(to right, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Smooth animate-fade-in for view transitions */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Status timeline steps */
+@keyframes statusPop {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+#twin-status-steps > div {
+  animation: statusPop 0.3s ease forwards;
+}
+
+/* Active:scale utility */
+.active\:scale-98:active {
+  transform: scale(0.98);
+}
